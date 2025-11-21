@@ -1,0 +1,107 @@
+﻿<Page x:Class="Pract8.Pages.PageMainScreen"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract8.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="PageMainScreen">
+
+    <Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Button HorizontalAlignment="Left" x:Name="backBut" Content="Выйти" Margin="10, 10" Click="backBut_Click" Width="120" Height="50"/>
+            
+            <Border BorderBrush="White" BorderThickness="3" Grid.Row="1">
+                <Border BorderBrush="Black" BorderThickness="2">
+                    <StackPanel  Orientation="Vertical" Grid.Row="3">
+                        <TextBlock Text="Информация о текущем пользователе" HorizontalAlignment="Center" FontSize="15" FontWeight="Bold"/>
+                        <Grid HorizontalAlignment="Center" Margin="0, 50">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="125"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Orientation="Vertical" Grid.Column="0" Margin="8,0,0,0">
+                                <TextBlock Text="Имя:" Margin="4,4,4,4" HorizontalAlignment="Right" FontStyle="Italic"/>
+                                <TextBlock Text="Фамилия:" Margin="4,4,4,4" HorizontalAlignment="Right" FontStyle="Italic"/>
+                                <TextBlock Text="Отчество:" Margin="4,4,4,4" HorizontalAlignment="Right" FontStyle="Italic"/>
+                                <TextBlock Text="Специальность:" Margin="4,4,4,4" HorizontalAlignment="Right" FontStyle="Italic"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Vertical" Grid.Column="1">
+                                <TextBlock x:Name="infoNameTB" Text="{Binding CurrentDoctor.Name, Mode=TwoWay}" Margin="4,4,4,4" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="infoLastTB" Text="{Binding CurrentDoctor.LastName, Mode=TwoWay}" Margin="4,4,4,4" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="infoMidTB" Text="{Binding CurrentDoctor.MiddleName, Mode=TwoWay}" Margin="4,4,4,4" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="infoSpecTB" Text="{Binding CurrentDoctor.Specialisation, Mode=TwoWay}" Margin="4,4,4,4" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Border>
+
+            <Border BorderBrush="White" BorderThickness="3" Grid.Row="1" Grid.Column="1">
+                <ListView
+                Grid.Row="1" 
+                ItemsSource="{Binding Patients}" 
+                SelectedItem="{Binding SelectedPatient}"
+                MouseDoubleClick="EditPatient_Click">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Фамилия: "/>
+                                    <TextBlock Text="{Binding LastName}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Имя: "/>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Отчество: "/>
+                                    <TextBlock Text="{Binding MiddleName}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Дата рождения: "/>
+                                    <TextBlock Text="{Binding Birthday}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Последний приём: "/>
+                                    <TextBlock Text="{Binding LastAppointment}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Лечащий врач: "/>
+                                    <TextBlock Text="{Binding LastDoctor}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Диагноз: "/>
+                                    <TextBlock Text="{Binding Diagnosis}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Рекомендации: "/>
+                                    <TextBlock Text="{Binding Recomendations}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Column="1" Margin="5">
+                <Button Content="Создать пациента" Click="CreatePatient_Click" Margin="5" Width="150"/>
+                <Button Content="Начать приём" Click="StartVisit_Click"   Margin="5" Width="150"/>
+                <Button Content="Изменить информацию" Click="EditPatient_Click" Margin="5" Width="150"/>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Page>
